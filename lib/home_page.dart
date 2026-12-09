@@ -126,18 +126,18 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget button(IconData iconData, String url) {
-    return RawMaterialButton(
+  Widget button(FaIconData iconData, String url) {
+    return IconButton(
       onPressed: () {
         Nav.openUrl(context, url);
       },
-      elevation: 2.0,
-      fillColor: Colors.white60,
-      padding: const EdgeInsets.all(15.0),
-      shape: const CircleBorder(),
-      child: Icon(
+      icon: FaIcon(
         iconData,
         size: 35.0,
+      ),
+      style: IconButton.styleFrom(
+        backgroundColor: Colors.white60,
+        padding: const EdgeInsets.all(15.0),
       ),
     );
   }

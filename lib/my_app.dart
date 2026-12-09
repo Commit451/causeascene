@@ -13,7 +13,6 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primarySwatch: CustomColors.primaryMaterialColor(),
-        backgroundColor: CustomColors.primaryColor(),
         splashColor: CustomColors.primaryColor(),
         scaffoldBackgroundColor: CustomColors.primaryColor(),
         brightness: Brightness.dark,
