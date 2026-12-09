@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:causeascene/nav.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,18 +19,15 @@ class _SoldPageState extends State<SoldPage> {
     _initImages();
   }
 
-  Future _initImages() async {
-    final manifestContent = await rootBundle.loadString('AssetManifest.json');
-
-    final Map<String, dynamic> manifestMap = json.decode(manifestContent);
-
-    final imagePaths = manifestMap.keys
-        .where((String key) => key.contains('images/sold'))
-        .where((String key) => key.contains('.jpg'))
+  Future<void> _initImages() async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final imagePaths = manifest
+        .listAssets()
+        .where((String key) =>
+            key.contains('images/sold') && key.contains('.jpg'))
         .toList();
 
     setState(() {
-      print("Images loaded: ${imagePaths.length}");
       _soldImages = imagePaths;
     });
   }
