@@ -126,12 +126,12 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget button(IconData iconData, String url) {
+  Widget button(FaIconData iconData, String url) {
     return IconButton(
       onPressed: () {
         Nav.openUrl(context, url);
       },
-      icon: Icon(
+      icon: FaIcon(
         iconData,
         size: 35.0,
       ),
