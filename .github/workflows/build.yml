@@ -3,6 +3,7 @@ name: Flutter build
 on:
   push:
     branches: [ main ]
+  pull_request:
 
 jobs:
   build:
@@ -16,7 +17,9 @@ jobs:
           flutter-version: '3.0.0'
       - run: flutter pub get
       - run: flutter build web --base-href "/causeascene/"
-      - uses: JamesIves/github-pages-deploy-action@v4.3.3
+      - name: Deploy to GitHub Pages
+        if: github.event_name == 'push'
+        uses: JamesIves/github-pages-deploy-action@v4.3.3
         with:
           branch: gh-pages
           folder: build/web
