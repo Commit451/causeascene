@@ -15,22 +15,20 @@ class _FullscreenImagePageState extends State<FullscreenImagePage> {
   @override
   void initState() {
     super.initState();
-    RawKeyboard.instance.addListener(_handleKeyDown);
+    HardwareKeyboard.instance.addHandler(_handleKeyEvent);
   }
 
   @override
   void dispose() {
-    RawKeyboard.instance.removeListener(_handleKeyDown);
+    HardwareKeyboard.instance.removeHandler(_handleKeyEvent);
     super.dispose();
   }
 
-  void _handleKeyDown(RawKeyEvent value) {
-    if (value is RawKeyDownEvent) {
-      final k = value.logicalKey;
-      if (k == LogicalKeyboardKey.escape) {
-        Nav.finish(context);
-      }
+  bool _handleKeyEvent(KeyEvent event) {
+    if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.escape) {
+      Nav.finish(context);
     }
+    return false;
   }
 
   @override
